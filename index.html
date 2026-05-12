@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water level alarm by Vaishnav Balpande</title>
+<meta name="description" content="Beeps before the tank overflows, and tells you when its own sensor has failed.">
+<link rel="canonical" href="https://nodenexus.github.io/Smart-Water-Level-Indicator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Water level alarm by Vaishnav Balpande">
+<meta property="og:description" content="Beeps before the tank overflows, and tells you when its own sensor has failed.">
+<meta property="og:url" content="https://nodenexus.github.io/Smart-Water-Level-Indicator/">
+<meta property="og:image" content="https://nodenexus.github.io/Smart-Water-Level-Indicator/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/Smart-Water-Level-Indicator">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Water level alarm</h1><p class="lead">Beeps before the tank overflows, and tells you when its own sensor has failed.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/Smart-Water-Level-Indicator">See the code</a><a class="pill" href="#build">Build it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div id="stage"></div></div>
+<div class="world"><h2>Try it here</h2><p class="about">A simulation that follows the rules of the sketch. Change what the sensors see.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Time runs 4 times faster here, so the beeping stops after 15 seconds.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Sounds the alarm at 90% and clears it below 85%, so ripples do not toggle it.</li><li>Beeps for one minute, then leaves only the LED on.</li><li>Blinks the LED briefly every two seconds when the sensor stops answering.</li><li>Prints the level twice a second over USB.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Wiring</h2><div><h3>You need</h3><ul><li>ESP8266 board (NodeMCU or Wemos D1 mini)</li><li>HC-SR04 ultrasonic sensor</li><li>1 kΩ and 2 kΩ resistor</li><li>Active buzzer</li><li>LED with a 220 Ω resistor</li></ul></div></div>
+<div><div class="panel"><table class="wiring"><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th aria-hidden="true"></th><th scope="col" class="edge">ESP8266</th></tr></thead><tbody><tr><th scope="rowgroup" class="partname" rowspan="2">HC-SR04</th><td class="pinname">TRIG</td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">D5</td></tr><tr><td class="pinname">ECHO<small>through a 1 kΩ / 2 kΩ divider, the sensor answers at 5 V</small></td><td class="wire" aria-hidden="true" style="--wire:#d39a2c"></td><td class="edge">D6</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Buzzer</th><td class="pinname">+</td><td class="wire" aria-hidden="true" style="--wire:#4f8a5b"></td><td class="edge">D7</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">LED</th><td class="pinname">+</td><td class="wire" aria-hidden="true" style="--wire:#4877a8"></td><td class="edge">D8</td></tr></tbody></table></div><div class="text" style="margin-top:28px"><p>HC-SR04 to 5 V (VIN), all grounds together.</p></div></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Build it</h2><div><h3>Libraries</h3><ul><li>None, only the board package</li></ul></div></div>
+<div><ol class="steps"><li><div>Measure from the sensor to the water, empty and full, and set <code>EMPTY_CM</code> and <code>FULL_CM</code>.</div></li><li><div>Open <code>waterlevel.ino</code> in the Arduino IDE, choose the board <strong>NodeMCU 1.0</strong> and upload.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>EMPTY_CM</code><br><code>FULL_CM</code></td><td role="cell">100, 10</td><td role="cell">Sensor to water, empty and full.</td></tr><tr role="row"><td role="cell"><code>ALARM_PCT</code><br><code>CLEAR_PCT</code></td><td role="cell">90, 85</td><td role="cell">Levels that start and end the alarm.</td></tr><tr role="row"><td role="cell"><code>BEEP_FOR_MS</code></td><td role="cell">60000</td><td role="cell">How long it beeps before it goes quiet.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>It warns but does not switch anything. For a pump that stops by itself see <a href="../Water-Tank-Level-Indicator/">Water-Tank-Level-Indicator</a>.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The sketch compiles for the <strong>NodeMCU 1.0</strong> (esp8266:esp8266 3.1.2), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.</p></div></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../TCS3200_Color_Detection/"><span>Next project</span><b>Colour detector</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/levelalarm.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
